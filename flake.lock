@@ -2,11 +2,11 @@
   "nodes": {
     "ferrix": {
       "locked": {
-        "lastModified": 1794487465,
-        "narHash": "sha256-QfNGURSTRfbSW60AwYrP48tRZVann5f3uB5hm0Plm4g=",
+        "lastModified": 1794488400,
+        "narHash": "sha256-PWdtcIIcOw4dvDSRDAAYhKze8woO/5CHak7icYmayks=",
         "owner": "ryanccn",
         "repo": "ferrix",
-        "rev": "5ce7b736e670110a962dcf0b8ecd3beca7709802",
+        "rev": "8aac112a75140f1bfd4808cd607afaae189eb084",
         "type": "github"
       },
       "original": {
@@ -17,11 +17,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1794408178,
-        "narHash": "sha256-OUDRQTMmN/6cQ/ebDsazUmLj84RxSLaHznKv5As9E1k=",
+        "lastModified": 1796020869,
+        "narHash": "sha256-jUnXp3BS27F5TjsJ9xoY1wd+FWLFX8XU2AI+4c2gSBo=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "9397dcb09c9598a33509fbc0cce699bd4e6c84d5",
+        "rev": "7687e73ff4391c39d61e37f5628756e47bfb0cdf",
         "type": "github"
       },
       "original": {
