@@ -7,13 +7,16 @@ use std::{
     io::Cursor,
     path::{Path, PathBuf},
 };
-use tokio::{fs, task};
+use tokio::fs;
 
 use eyre::Result;
 use log::{debug, info};
 use owo_colors::colors::Blue;
 
-use flate2::bufread::GzDecoder;
+use archive_trait::{Archive as _, extract::ExtractPolicy};
+use async_compression::tokio::bufread::GzipDecoder;
+use tar_codec::TarArchive;
+use zip_codec::ZipArchive;
 
 use crate::{
     dirs,
@@ -21,10 +24,19 @@ use crate::{
     util::{self, LogDisplay as _},
 };
 
-fn unpack(release: &Release, bytes: &[u8], dest: &Path) -> Result<()> {
+async fn unpack(release: &Release, bytes: &[u8], dest: &Path) -> Result<()> {
     match release {
-        Release::Npm(_) => tar::Archive::new(GzDecoder::new(bytes)).unpack(dest)?,
-        Release::Github(_) => zip::ZipArchive::new(Cursor::new(bytes))?.extract(dest)?,
+        Release::Npm(_) => {
+            TarArchive::new(GzipDecoder::new(bytes))
+                .extract_in(dest, ExtractPolicy::default())
+                .await?;
+        }
+        Release::Github(_) => {
+            ZipArchive::open(Cursor::new(bytes))
+                .await?
+                .extract_in(dest, ExtractPolicy::default())
+                .await?;
+        }
     }
 
     Ok(())
@@ -56,20 +68,9 @@ pub async fn fetch_version(
         let unpack_target = unpack_dir.path().join("root");
 
         let bytes = util::download(&release.to_string(), release.url()).await?;
-
         release.verify(&bytes)?;
 
-        let bytes = task::spawn_blocking({
-            let release = release.clone();
-            let unpack_target = unpack_target.clone();
-
-            move || -> Result<Vec<u8>> {
-                unpack(&release, &bytes, &unpack_target)?;
-                Ok(bytes)
-            }
-        })
-        .await??;
-
+        unpack(release, &bytes, &unpack_target).await?;
         let unpack_root = util::find_root(&unpack_target).await?;
 
         spec.verify_integrity(&bytes, &unpack_root, resolution)
