@@ -33,7 +33,7 @@ reqwest = { version = "0.13.5", features = ["json", "deflate", "gzip", "brotli",
 semver = { version = "1.0.28", features = ["serde"] }
 serde = { version = "1.0.229", features = ["derive"] }
 serde_json = { version = "1.0.154", features = ["preserve_order"] }
-tar-codec = "0.0.18"
+tar-codec = "0.0.20"
 tempfile = "3.27.0"
 tokio = { version = "1.54.1", features = ["full"] }
 which = "8.0.6"
