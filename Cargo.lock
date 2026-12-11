@@ -111,6 +111,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "archive-trait"
+version = "0.0.20"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1363180ab7f02e8d1d99ebd20e7b51083ddbc61e40a68eba80a435ed0b3375e5"
+dependencies = [
+ "cap-std",
+ "thiserror",
+ "tokio",
+ "walkdir",
+ "windows-sys 0.60.2",
+]
+
+[[package]]
 name = "async-compression"
 version = "0.4.54"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1172,7 +1185,7 @@ name = "moldau"
 version = "0.3.2"
 dependencies = [
  "anstream",
- "archive-trait",
+ "archive-trait 0.0.18",
  "async-compression",
  "aws-lc-rs",
  "base64",
@@ -1869,11 +1882,11 @@ dependencies = [
 
 [[package]]
 name = "tar-codec"
-version = "0.0.18"
+version = "0.0.20"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "57e49f65fba3d570e68ef8130a09ed553e6ab88d2596488e0a6d8e2fb0fc679f"
+checksum = "425fd51ddd3677a2ebd1718015e0d86204fa0cb0b3d18e495100a1037ee1719d"
 dependencies = [
- "archive-trait",
+ "archive-trait 0.0.20",
  "tar-framing",
  "thiserror",
  "tokio",
@@ -1881,9 +1894,9 @@ dependencies = [
 
 [[package]]
 name = "tar-framing"
-version = "0.0.18"
+version = "0.0.20"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "33e7456b6adc17327405b2c68a8725b129ce4c540f04cfa56a4ba69a04268566"
+checksum = "3a4bec8168b79a3b779f04aefa4b9497a5598327860c777dfbeb436d1d0de4ab"
 dependencies = [
  "thiserror",
  "tokio",
@@ -2566,7 +2579,7 @@ version = "0.0.18"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b8f8a1884005ebd655623da4272c6e9415c6b4f44976588ef027e1aa716db67a"
 dependencies = [
- "archive-trait",
+ "archive-trait 0.0.18",
  "crc32fast",
  "flate2",
  "thiserror",
