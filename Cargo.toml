@@ -16,7 +16,7 @@ include = ["/src", "/LICENSES", "/REUSE.toml"]
 
 [dependencies]
 anstream = "1.0.0"
-archive-trait = "0.0.18"
+archive-trait = "0.0.20"
 async-compression = { version = "0.4.54", features = ["tokio", "gzip"] }
 aws-lc-rs = "1.19.0"
 base64 = "0.23.1"
